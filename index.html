@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Iron Parish — Strength & Conditioning</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            :root {
+                --black: #141414;
+                --white: #f2efe9;
+                --red: #d93025;
+                --yellow: #f5c518;
+                --dot: radial-gradient(
+                    circle,
+                    rgba(242, 239, 233, 0.15) 1px,
+                    transparent 1px
+                );
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                background: var(--black);
+                color: var(--white);
+                font-family: "IBM Plex Mono", monospace;
+                overflow-x: hidden;
+            }
+            .dot-grid {
+                background-image: var(--dot);
+                background-size: 24px 24px;
+            }
+            .container {
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 0 40px;
+            }
+            section {
+                padding: 80px 0;
+            }
+
+            /* BUTTONS */
+            .btn {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                font-weight: 600;
+                padding: 12px 24px;
+                border: 2px solid currentColor;
+                border-radius: 0;
+                cursor: pointer;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                text-decoration: none;
+                display: inline-block;
+                transition:
+                    background 0.15s,
+                    color 0.15s;
+            }
+            .btn-red {
+                background: var(--red);
+                color: var(--white);
+                border-color: var(--red);
+            }
+            .btn-red:hover {
+                background: #b8251d;
+                border-color: #b8251d;
+            }
+            .btn-outline {
+                background: transparent;
+                color: var(--white);
+                border-color: var(--white);
+            }
+            .btn-outline:hover {
+                background: var(--white);
+                color: var(--black);
+            }
+            .btn-outline-dark {
+                background: transparent;
+                color: var(--black);
+                border-color: var(--black);
+            }
+            .btn-outline-dark:hover {
+                background: var(--black);
+                color: var(--white);
+            }
+
+            /* NAV */
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                background: var(--black);
+                border-bottom: 2px solid rgba(242, 239, 233, 0.1);
+                padding: 0 40px;
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .nav-logo {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 28px;
+                letter-spacing: 0.1em;
+                color: var(--white);
+                text-decoration: none;
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 32px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                letter-spacing: 0.1em;
+                color: var(--white);
+                text-decoration: none;
+                text-transform: uppercase;
+                opacity: 0.7;
+                transition: opacity 0.15s;
+            }
+            .nav-links a:hover {
+                opacity: 1;
+            }
+            .nav-join {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                padding: 8px 18px;
+                background: var(--red);
+                color: var(--white);
+                border: 2px solid var(--red);
+                border-radius: 0;
+                cursor: pointer;
+                text-decoration: none;
+                transition: background 0.15s;
+            }
+            .nav-join:hover {
+                background: #b8251d;
+            }
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                background: none;
+                border: none;
+                padding: 4px;
+            }
+            .hamburger span {
+                display: block;
+                width: 24px;
+                height: 2px;
+                background: var(--white);
+                transition:
+                    transform 0.2s,
+                    opacity 0.2s;
+            }
+            .hamburger.open span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .hamburger.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.open span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+            .mobile-nav {
+                display: none;
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--black);
+                border-bottom: 2px solid rgba(242, 239, 233, 0.1);
+                padding: 24px 40px;
+                z-index: 99;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .mobile-nav.open {
+                display: flex;
+            }
+            .mobile-nav a {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 14px;
+                letter-spacing: 0.1em;
+                color: var(--white);
+                text-decoration: none;
+                text-transform: uppercase;
+            }
+
+            /* HERO */
+            #hero {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                padding-top: 64px;
+                position: relative;
+                overflow: hidden;
+                background: var(--black);
+            }
+            .hero-bg {
+                position: absolute;
+                inset: 0;
+                background: url("13.jpg") center/cover no-repeat;
+                opacity: 0.2;
+            }
+            .hero-dots {
+                position: absolute;
+                inset: 0;
+                background-image: var(--dot);
+                background-size: 24px 24px;
+            }
+            .hero-inner {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 60px;
+                width: 100%;
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 0 40px;
+            }
+            .hero-headline {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 140px;
+                line-height: 0.9;
+                color: var(--white);
+            }
+            .hero-headline em {
+                color: var(--red);
+                font-style: normal;
+            }
+            .hero-sub {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 16px;
+                line-height: 1.6;
+                color: rgba(242, 239, 233, 0.7);
+                margin: 28px 0;
+                max-width: 400px;
+            }
+            .hero-ctas {
+                display: flex;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .hero-right {
+                position: relative;
+                height: 460px;
+            }
+            .hero-photo {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border: 2px solid var(--red);
+                transform: rotate(-4deg);
+                filter: grayscale(15%) contrast(1.1);
+                display: block;
+            }
+            .hero-accent {
+                position: absolute;
+                width: 160px;
+                height: 260px;
+                background: var(--red);
+                transform: rotate(-8deg);
+                opacity: 0.55;
+                right: -24px;
+                bottom: 16px;
+                z-index: -1;
+            }
+
+            /* STATS */
+            #stats {
+                background: var(--red);
+                padding: 48px 0;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stat-item {
+                text-align: center;
+                padding: 0 40px;
+                border-right: 2px solid rgba(242, 239, 233, 0.3);
+            }
+            .stat-item:last-child {
+                border-right: none;
+            }
+            .stat-number {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 80px;
+                line-height: 1;
+                color: var(--white);
+            }
+            .stat-label {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                letter-spacing: 0.12em;
+                color: rgba(242, 239, 233, 0.75);
+                text-transform: uppercase;
+                margin-top: 8px;
+            }
+
+            /* MEMBERSHIP */
+            #membership {
+                background: var(--black);
+            }
+            .section-heading {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 64px;
+                letter-spacing: 0.02em;
+                margin-bottom: 48px;
+            }
+            .tier-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+            .tier-card {
+                border: 2px solid var(--white);
+                padding: 32px;
+                position: relative;
+                transition: transform 0.15s;
+            }
+            .tier-card:hover {
+                transform: translateY(-3px);
+            }
+            .tier-badge {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                margin-bottom: 16px;
+                min-height: 22px;
+                display: block;
+            }
+            .badge-popular {
+                color: var(--yellow);
+            }
+            .badge-soldout {
+                background: var(--red);
+                color: var(--white);
+                padding: 3px 10px;
+                display: inline-block;
+            }
+            .tier-name {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 48px;
+                letter-spacing: 0.02em;
+                margin-bottom: 4px;
+            }
+            .tier-price {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 20px;
+                font-weight: 600;
+                color: var(--red);
+                margin-bottom: 28px;
+                padding-bottom: 24px;
+                border-bottom: 1px solid rgba(242, 239, 233, 0.2);
+            }
+            .tier-price.struck {
+                text-decoration: line-through;
+                color: rgba(217, 48, 37, 0.4);
+            }
+            .tier-features {
+                list-style: none;
+                margin-bottom: 32px;
+            }
+            .tier-features li {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                line-height: 1.8;
+                color: rgba(242, 239, 233, 0.8);
+            }
+            .tier-features li::before {
+                content: "→ ";
+                color: var(--red);
+            }
+            .tier-card.dim {
+                opacity: 0.65;
+            }
+
+            /* PROGRAMS */
+            #programs {
+                background: var(--white);
+                color: var(--black);
+            }
+            #programs .section-heading {
+                color: var(--black);
+            }
+            .program-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                border: 2px solid var(--black);
+            }
+            .program-block {
+                border: 2px solid var(--black);
+                padding: 40px;
+                transition:
+                    background 0.15s,
+                    color 0.15s;
+                cursor: default;
+                position: relative;
+                overflow: hidden;
+            }
+            .program-block:hover {
+                background: var(--black);
+                color: var(--white);
+            }
+            .prog-photo {
+                position: absolute;
+                inset: 0;
+                background-size: cover;
+                background-position: center;
+                opacity: 0;
+                transition: opacity 0.15s;
+                pointer-events: none;
+            }
+            .program-block:hover .prog-photo {
+                opacity: 0.14;
+            }
+            .prog-content {
+                position: relative;
+                z-index: 1;
+            }
+            .prog-name {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 48px;
+                letter-spacing: 0.02em;
+                margin-bottom: 12px;
+            }
+            .prog-desc {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                line-height: 1.65;
+                opacity: 0.65;
+                margin-bottom: 20px;
+            }
+            .prog-schedule {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: #666;
+                margin-bottom: 20px;
+                transition: color 0.15s;
+            }
+            .program-block:hover .prog-schedule {
+                color: rgba(242, 239, 233, 0.5);
+            }
+            .prog-fill-wrap {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .prog-track {
+                flex: 1;
+                height: 4px;
+                background: rgba(0, 0, 0, 0.1);
+                transition: background 0.15s;
+            }
+            .program-block:hover .prog-track {
+                background: rgba(255, 255, 255, 0.15);
+            }
+            .prog-bar {
+                height: 4px;
+                background: var(--black);
+                transition:
+                    background 0.15s,
+                    width 1.2s ease;
+                width: 0%;
+            }
+            .program-block:hover .prog-bar {
+                background: var(--red);
+            }
+            .prog-pct {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+                opacity: 0.5;
+                white-space: nowrap;
+            }
+
+            /* COACHES */
+            #coaches {
+                background: var(--black);
+            }
+            .coaches-strip {
+                display: flex;
+                gap: 24px;
+                overflow-x: auto;
+                padding-bottom: 12px;
+                scroll-snap-type: x mandatory;
+            }
+            .coaches-strip::-webkit-scrollbar {
+                height: 3px;
+            }
+            .coaches-strip::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.08);
+            }
+            .coaches-strip::-webkit-scrollbar-thumb {
+                background: var(--red);
+            }
+            .coach-card {
+                border: 2px solid var(--white);
+                padding: 32px;
+                min-width: 280px;
+                flex-shrink: 0;
+                scroll-snap-align: start;
+                transition: transform 0.15s;
+            }
+            .coach-card:hover {
+                transform: translateY(-3px);
+            }
+            .coach-initial {
+                width: 80px;
+                height: 80px;
+                background: var(--red);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 48px;
+                color: var(--white);
+                margin-bottom: 20px;
+            }
+            .coach-name {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 28px;
+                letter-spacing: 0.02em;
+                margin-bottom: 6px;
+            }
+            .coach-spec {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                color: var(--yellow);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 16px;
+            }
+            .coach-certs {
+                list-style: none;
+                border-top: 1px solid rgba(242, 239, 233, 0.15);
+                padding-top: 16px;
+                margin-bottom: 20px;
+            }
+            .coach-certs li {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+                color: rgba(242, 239, 233, 0.55);
+                line-height: 1.9;
+            }
+            .coach-certs li::before {
+                content: "— ";
+            }
+            .coach-pr {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--yellow);
+                background: rgba(245, 197, 24, 0.07);
+                padding: 8px 12px;
+                border: 1px solid rgba(245, 197, 24, 0.25);
+                letter-spacing: 0.04em;
+            }
+
+            /* SCHEDULE */
+            #schedule {
+                background: var(--black);
+                border-top: 2px solid rgba(242, 239, 233, 0.08);
+            }
+            .sched-wrap {
+                overflow-x: auto;
+            }
+            .sched-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+            }
+            .sched-table th {
+                background: rgba(242, 239, 233, 0.05);
+                color: var(--white);
+                padding: 14px 10px;
+                text-align: left;
+                letter-spacing: 0.1em;
+                border: 1px solid rgba(242, 239, 233, 0.1);
+                font-weight: 600;
+            }
+            .sched-table td {
+                padding: 12px 10px;
+                border: 1px solid rgba(242, 239, 233, 0.07);
+                vertical-align: top;
+                min-width: 120px;
+                transition: background 0.1s;
+            }
+            .sched-table tbody tr:hover td {
+                background: rgba(242, 239, 233, 0.03);
+            }
+            .sched-time {
+                font-size: 10px;
+                color: rgba(242, 239, 233, 0.35);
+                letter-spacing: 0.08em;
+                white-space: nowrap;
+            }
+            .sc {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .sc-name {
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.05em;
+            }
+            .sc-coach {
+                font-size: 10px;
+                opacity: 0.4;
+            }
+            .t-str {
+                color: #ff6b5b;
+            }
+            .t-con {
+                color: var(--yellow);
+            }
+            .t-open {
+                color: rgba(242, 239, 233, 0.65);
+            }
+            .t-nil {
+                color: rgba(242, 239, 233, 0.2);
+                font-size: 10px;
+            }
+            .sched-legend {
+                display: flex;
+                gap: 24px;
+                margin-top: 16px;
+                flex-wrap: wrap;
+            }
+            .sched-legend span {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+            }
+            .sched-mobile {
+                display: none;
+            }
+            .sday-head {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 32px;
+                border-bottom: 2px solid var(--red);
+                padding-bottom: 8px;
+                margin-bottom: 12px;
+                margin-top: 32px;
+            }
+            .sday-row {
+                display: flex;
+                gap: 12px;
+                align-items: baseline;
+                padding: 9px 0;
+                border-bottom: 1px solid rgba(242, 239, 233, 0.07);
+            }
+            .sday-time {
+                font-size: 11px;
+                color: rgba(242, 239, 233, 0.35);
+                width: 76px;
+                flex-shrink: 0;
+            }
+            .sday-cls {
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .sday-coach {
+                font-size: 11px;
+                opacity: 0.35;
+                margin-left: auto;
+            }
+
+            /* COMMUNITY */
+            #community {
+                background: var(--black);
+            }
+            .quotes-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 48px;
+                margin-top: 48px;
+            }
+            .qmark {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 96px;
+                color: var(--red);
+                line-height: 0.6;
+                margin-bottom: 20px;
+            }
+            .qtext {
+                font-family: "IBM Plex Mono", monospace;
+                font-style: italic;
+                font-size: 14px;
+                line-height: 1.75;
+                color: rgba(242, 239, 233, 0.82);
+                margin-bottom: 24px;
+            }
+            .qauthor {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                letter-spacing: 0.1em;
+            }
+            .qsince {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 11px;
+                color: var(--yellow);
+                margin-top: 4px;
+                letter-spacing: 0.08em;
+            }
+
+            /* JOIN */
+            #join {
+                background: var(--red);
+                padding: 100px 0;
+                text-align: center;
+            }
+            .join-heading {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 80px;
+                line-height: 0.92;
+                color: var(--white);
+                margin-bottom: 20px;
+            }
+            .join-sub {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 16px;
+                color: rgba(242, 239, 233, 0.8);
+                margin-bottom: 40px;
+            }
+            .join-form {
+                display: flex;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+            .join-input {
+                flex: 1;
+                padding: 14px 18px;
+                background: var(--black);
+                border: 2px solid var(--white);
+                border-right: none;
+                color: var(--white);
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                border-radius: 0;
+                outline: none;
+            }
+            .join-input::placeholder {
+                color: rgba(242, 239, 233, 0.35);
+            }
+            .join-input.error {
+                border-color: var(--yellow);
+            }
+            .join-btn {
+                padding: 14px 22px;
+                background: var(--black);
+                border: 2px solid var(--yellow);
+                color: var(--yellow);
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.1em;
+                cursor: pointer;
+                border-radius: 0;
+                white-space: nowrap;
+                transition:
+                    background 0.15s,
+                    color 0.15s;
+            }
+            .join-btn:hover {
+                background: var(--yellow);
+                color: var(--black);
+            }
+            .join-error {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                color: var(--yellow);
+                margin-top: 10px;
+                display: none;
+            }
+            .join-success {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 15px;
+                color: var(--white);
+                padding: 20px;
+                border: 2px solid var(--white);
+                max-width: 480px;
+                margin: 0 auto;
+                display: none;
+                line-height: 1.6;
+            }
+
+            /* FOOTER */
+            footer {
+                background: var(--black);
+                border-top: 2px solid rgba(242, 239, 233, 0.12);
+                padding: 60px 0 32px;
+            }
+            .footer-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 48px;
+                margin-bottom: 48px;
+            }
+            .foot-title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 24px;
+                letter-spacing: 0.05em;
+                margin-bottom: 20px;
+            }
+            .foot-body {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                line-height: 1.85;
+                color: rgba(242, 239, 233, 0.55);
+                font-style: normal;
+            }
+            .foot-links {
+                list-style: none;
+            }
+            .foot-links li {
+                margin-bottom: 10px;
+            }
+            .foot-links a {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                color: rgba(242, 239, 233, 0.55);
+                text-decoration: none;
+                transition: color 0.15s;
+            }
+            .foot-links a:hover {
+                color: var(--white);
+            }
+            .foot-social {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .foot-social a {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 13px;
+                color: rgba(242, 239, 233, 0.55);
+                text-decoration: none;
+                letter-spacing: 0.06em;
+                transition: color 0.15s;
+            }
+            .foot-social a:hover {
+                color: var(--yellow);
+            }
+            .foot-bottom {
+                border-top: 1px solid rgba(242, 239, 233, 0.1);
+                padding-top: 24px;
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                color: rgba(242, 239, 233, 0.3);
+                letter-spacing: 0.1em;
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 900px) {
+                .nav-links,
+                .nav-join {
+                    display: none;
+                }
+                .hamburger {
+                    display: flex;
+                }
+                .hero-inner {
+                    grid-template-columns: 1fr;
+                    padding: 40px 20px;
+                    text-align: center;
+                }
+                .hero-headline {
+                    font-size: 72px;
+                }
+                .hero-ctas {
+                    justify-content: center;
+                }
+                .hero-sub {
+                    margin: 28px auto;
+                }
+                .hero-right {
+                    height: 260px;
+                }
+                nav {
+                    padding: 0 20px;
+                }
+                .container {
+                    padding: 0 20px;
+                }
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                    gap: 0;
+                }
+                .stat-item {
+                    border-right: none;
+                    border-bottom: 2px solid rgba(242, 239, 233, 0.2);
+                    padding: 28px 20px;
+                }
+                .stat-item:last-child {
+                    border-bottom: none;
+                }
+                .stat-number {
+                    font-size: 60px;
+                }
+                .section-heading {
+                    font-size: 44px;
+                }
+                .tier-grid {
+                    grid-template-columns: 1fr;
+                }
+                .program-grid {
+                    grid-template-columns: 1fr;
+                }
+                .quotes-grid {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+                .join-heading {
+                    font-size: 52px;
+                }
+                .join-form {
+                    flex-direction: column;
+                }
+                .join-input {
+                    border-right: 2px solid var(--white);
+                    border-bottom: none;
+                }
+                .footer-grid {
+                    grid-template-columns: 1fr;
+                    gap: 32px;
+                }
+                .sched-wrap {
+                    display: none;
+                }
+                .sched-mobile {
+                    display: block;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- NAV -->
+        <nav>
+            <a href="#" class="nav-logo">IRON PARISH</a>
+            <ul class="nav-links">
+                <li><a href="#programs">Train</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#coaches">Coaches</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+            </ul>
+            <a href="#join" class="nav-join">Join Now</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#programs" class="mob-link">Train</a>
+            <a href="#membership" class="mob-link">Membership</a>
+            <a href="#coaches" class="mob-link">Coaches</a>
+            <a href="#schedule" class="mob-link">Schedule</a>
+            <a
+                href="#join"
+                class="btn btn-red mob-link"
+                style="text-align: center"
+                >Join Now</a
+            >
+        </div>
+
+        <!-- HERO -->
+        <section id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-dots"></div>
+            <div class="hero-inner">
+                <div>
+                    <h1 class="hero-headline">BUILT<br /><em>HERE.</em></h1>
+                    <p class="hero-sub">
+                        A community strength gym in East Austin. No machines. No
+                        nonsense. Just work.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#join" class="btn btn-red">Get Started</a>
+                        <a href="#programs" class="btn btn-outline"
+                            >See Our Programs</a
+                        >
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <img
+                        src="13.jpg"
+                        alt="Iron Parish — barbell floor"
+                        class="hero-photo"
+                    />
+                    <div class="hero-accent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section id="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="7">0</div>
+                        <div class="stat-label">Years Running</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="420">0</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1847">0</div>
+                        <div class="stat-label">PRs Set This Year</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMBERSHIP -->
+        <section id="membership" class="dot-grid">
+            <div class="container">
+                <h2 class="section-heading">PICK YOUR TIER</h2>
+                <div class="tier-grid">
+                    <div class="tier-card">
+                        <span class="tier-badge">&nbsp;</span>
+                        <div class="tier-name">DROP-IN</div>
+                        <div class="tier-price">$25 / session</div>
+                        <ul class="tier-features">
+                            <li>Full facility access</li>
+                            <li>Any class, any coach</li>
+                            <li>Chalk &amp; belts provided</li>
+                            <li>Shower &amp; locker access</li>
+                        </ul>
+                        <a
+                            href="#join"
+                            class="btn btn-outline"
+                            style="width: 100%; text-align: center"
+                            >Book a Session</a
+                        >
+                    </div>
+                    <div class="tier-card" style="border-color: var(--red)">
+                        <span class="tier-badge badge-popular"
+                            >★ MOST POPULAR</span
+                        >
+                        <div class="tier-name">MONTHLY</div>
+                        <div class="tier-price">$89 / month</div>
+                        <ul class="tier-features">
+                            <li>Unlimited class access</li>
+                            <li>Priority booking (48h early)</li>
+                            <li>1 free PT session / month</li>
+                            <li>Program tracking app</li>
+                            <li>Guest pass (1 / month)</li>
+                            <li>Member Slack channel</li>
+                        </ul>
+                        <a
+                            href="#join"
+                            class="btn btn-red"
+                            style="width: 100%; text-align: center"
+                            >Start Today</a
+                        >
+                    </div>
+                    <div class="tier-card dim">
+                        <span class="tier-badge"
+                            ><span class="badge-soldout">SOLD OUT</span></span
+                        >
+                        <div class="tier-name">FOUNDING</div>
+                        <div class="tier-price struck">$69 / month locked</div>
+                        <ul class="tier-features">
+                            <li>Lifetime locked rate</li>
+                            <li>Unlimited classes</li>
+                            <li>2 PT sessions / month</li>
+                            <li>Priority booking (72h early)</li>
+                            <li>Annual appreciation event</li>
+                            <li>Founding member wall</li>
+                            <li>Free Iron Parish merch</li>
+                            <li>Direct coach DMs</li>
+                        </ul>
+                        <button
+                            class="btn btn-outline"
+                            style="
+                                width: 100%;
+                                cursor: not-allowed;
+                                opacity: 0.35;
+                            "
+                            disabled
+                        >
+                            Sold Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section id="programs">
+            <div class="container">
+                <h2 class="section-heading">PROGRAMS</h2>
+            </div>
+            <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px">
+                <div class="program-grid">
+                    <div class="program-block">
+                        <div
+                            class="prog-photo"
+                            style="background-image: url(&quot;13.jpg&quot;)"
+                        ></div>
+                        <div class="prog-content">
+                            <div class="prog-name">POWERLIFTING</div>
+                            <p class="prog-desc">
+                                Squat, bench, and deadlift built from the ground
+                                up. Periodized cycles for every level. Meet prep
+                                available.
+                            </p>
+                            <div class="prog-schedule">
+                                Mon / Wed / Fri — 6:00 AM &amp; 7:00 PM
+                            </div>
+                            <div class="prog-fill-wrap">
+                                <div class="prog-track">
+                                    <div class="prog-bar" data-fill="82"></div>
+                                </div>
+                                <span class="prog-pct">82% full</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="program-block">
+                        <div class="prog-content">
+                            <div class="prog-name">OLYMPIC LIFTING</div>
+                            <p class="prog-desc">
+                                Snatch and clean &amp; jerk from fundamentals to
+                                competition. Coached by nationally ranked
+                                athletes.
+                            </p>
+                            <div class="prog-schedule">
+                                Tue / Thu / Sat — 7:00 AM &amp; 6:00 PM
+                            </div>
+                            <div class="prog-fill-wrap">
+                                <div class="prog-track">
+                                    <div class="prog-bar" data-fill="71"></div>
+                                </div>
+                                <span class="prog-pct">71% full</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="program-block">
+                        <div
+                            class="prog-photo"
+                            style="background-image: url(&quot;12.jpg&quot;)"
+                        ></div>
+                        <div class="prog-content">
+                            <div class="prog-name">CONDITIONING</div>
+                            <p class="prog-desc">
+                                High-intensity metabolic work — sleds, assault
+                                bikes, carries, barbell complexes. Grit
+                                required.
+                            </p>
+                            <div class="prog-schedule">
+                                Mon – Sat — 5:30 AM &amp; 6:30 PM
+                            </div>
+                            <div class="prog-fill-wrap">
+                                <div class="prog-track">
+                                    <div class="prog-bar" data-fill="91"></div>
+                                </div>
+                                <span class="prog-pct">91% full</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="program-block">
+                        <div
+                            class="prog-photo"
+                            style="background-image: url(&quot;13.jpg&quot;)"
+                        ></div>
+                        <div class="prog-content">
+                            <div class="prog-name">OPEN GYM</div>
+                            <p class="prog-desc">
+                                The floor is yours. Bring your own program or
+                                just move. A coach is always on duty.
+                            </p>
+                            <div class="prog-schedule">
+                                Daily — 5:00 AM – 10:00 PM
+                            </div>
+                            <div class="prog-fill-wrap">
+                                <div class="prog-track">
+                                    <div class="prog-bar" data-fill="63"></div>
+                                </div>
+                                <span class="prog-pct">63% full</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COACHES -->
+        <section id="coaches">
+            <div class="container">
+                <h2 class="section-heading">THE COACHES</h2>
+                <div class="coaches-strip">
+                    <div class="coach-card">
+                        <div class="coach-initial">M</div>
+                        <div class="coach-name">Marcus Reyes</div>
+                        <div class="coach-spec">
+                            Powerlifting &amp; Strength
+                        </div>
+                        <ul class="coach-certs">
+                            <li>NSCA CSCS</li>
+                            <li>USA Powerlifting Coach L2</li>
+                            <li>FMS Certified</li>
+                        </ul>
+                        <div class="coach-pr">BACK SQUAT: 265kg</div>
+                    </div>
+                    <div class="coach-card">
+                        <div class="coach-initial">S</div>
+                        <div class="coach-name">Sofia Tanaka</div>
+                        <div class="coach-spec">Olympic Lifting</div>
+                        <ul class="coach-certs">
+                            <li>USAW National Coach</li>
+                            <li>CSCS</li>
+                            <li>Precision Nutrition L1</li>
+                        </ul>
+                        <div class="coach-pr">CLEAN &amp; JERK: 112kg</div>
+                    </div>
+                    <div class="coach-card">
+                        <div class="coach-initial">D</div>
+                        <div class="coach-name">Devon Hart</div>
+                        <div class="coach-spec">
+                            Conditioning &amp; Athletics
+                        </div>
+                        <ul class="coach-certs">
+                            <li>NASM CPT</li>
+                            <li>USAW L1</li>
+                            <li>Kettlebell Instructor</li>
+                        </ul>
+                        <div class="coach-pr">400M CARRY: 100kg</div>
+                    </div>
+                    <div class="coach-card">
+                        <div class="coach-initial">L</div>
+                        <div class="coach-name">Layla Brooks</div>
+                        <div class="coach-spec">Mobility &amp; Recovery</div>
+                        <ul class="coach-certs">
+                            <li>FRC Mobility Specialist</li>
+                            <li>NSCA CPT</li>
+                            <li>Sports Massage Therapist</li>
+                        </ul>
+                        <div class="coach-pr">DEADLIFT: 185kg</div>
+                    </div>
+                    <div class="coach-card">
+                        <div class="coach-initial">J</div>
+                        <div class="coach-name">Jonas Webb</div>
+                        <div class="coach-spec">Strongman &amp; GPP</div>
+                        <ul class="coach-certs">
+                            <li>StrongFirst SFG II</li>
+                            <li>CSCS</li>
+                            <li>USAPL Certified</li>
+                        </ul>
+                        <div class="coach-pr">LOG PRESS: 135kg</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section id="schedule">
+            <div class="container">
+                <h2 class="section-heading">SCHEDULE</h2>
+                <!-- Desktop -->
+                <div class="sched-wrap">
+                    <table class="sched-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 72px">TIME</th>
+                                <th>MON</th>
+                                <th>TUE</th>
+                                <th>WED</th>
+                                <th>THU</th>
+                                <th>FRI</th>
+                                <th>SAT</th>
+                                <th>SUN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="sched-time">5:30 AM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">L.B</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">J.W</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">CLOSED</td>
+                            </tr>
+                            <tr>
+                                <td class="sched-time">6:00 AM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >OLYMPIC LFT</span
+                                        ><span class="sc-coach">S.T</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >OLYMPIC LFT</span
+                                        ><span class="sc-coach">S.T</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >OLYMPIC LFT</span
+                                        ><span class="sc-coach">S.T</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">CLOSED</td>
+                            </tr>
+                            <tr>
+                                <td class="sched-time">9:00 AM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">L.B</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">L.B</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">L.B</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">J.W</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">L.B</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >STRONGMAN</span
+                                        ><span class="sc-coach">J.W</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">—</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="sched-time">12:00 PM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">—</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">—</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">—</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">—</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="sched-time">6:00 PM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >OLYMPIC LFT</span
+                                        ><span class="sc-coach">S.T</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >OLYMPIC LFT</span
+                                        ><span class="sc-coach">S.T</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >POWERLIFTING</span
+                                        ><span class="sc-coach">M.R</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">—</td>
+                                <td class="t-nil">—</td>
+                            </tr>
+                            <tr>
+                                <td class="sched-time">7:00 PM</td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-open"
+                                            >OPEN GYM</span
+                                        ><span class="sc-coach">J.W</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-str"
+                                            >STRONGMAN</span
+                                        ><span class="sc-coach">J.W</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="sc">
+                                        <span class="sc-name t-con"
+                                            >CONDITIONING</span
+                                        ><span class="sc-coach">D.H</span>
+                                    </div>
+                                </td>
+                                <td class="t-nil">—</td>
+                                <td class="t-nil">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Mobile -->
+                <div class="sched-mobile" id="schedMobile"></div>
+                <div class="sched-legend">
+                    <span><span style="color: #ff6b5b">■</span> Strength</span>
+                    <span
+                        ><span style="color: var(--yellow)">■</span>
+                        Conditioning</span
+                    >
+                    <span
+                        ><span style="color: rgba(242, 239, 233, 0.6)">■</span>
+                        Open Gym</span
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMUNITY -->
+        <section id="community" class="dot-grid">
+            <div class="container">
+                <h2 class="section-heading">THE PARISH</h2>
+                <div class="quotes-grid">
+                    <div>
+                        <div class="qmark">"</div>
+                        <p class="qtext">
+                            I've trained at big-box gyms for a decade. Iron
+                            Parish is the first place where I actually got
+                            stronger instead of just going through the motions.
+                            The coaching is something else.
+                        </p>
+                        <div class="qauthor">— RACHEL T.</div>
+                        <div class="qsince">MEMBER SINCE 2021</div>
+                    </div>
+                    <div>
+                        <div class="qmark">"</div>
+                        <p class="qtext">
+                            Pulled my first 200kg deadlift here. Marcus
+                            programmed the whole four-month block and was there
+                            every step. That moment changed how I think about
+                            what I'm capable of.
+                        </p>
+                        <div class="qauthor">— CHRIS O.</div>
+                        <div class="qsince">MEMBER SINCE 2020</div>
+                    </div>
+                    <div>
+                        <div class="qmark">"</div>
+                        <p class="qtext">
+                            I was intimidated walking in. Thought it wasn't for
+                            someone like me. Three months later I hit a 105kg
+                            back squat and I can't imagine training anywhere
+                            else.
+                        </p>
+                        <div class="qauthor">— PRIYA M.</div>
+                        <div class="qsince">MEMBER SINCE 2023</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOIN -->
+        <section id="join">
+            <div class="container">
+                <h2 class="join-heading">READY TO<br />WORK?</h2>
+                <p class="join-sub">
+                    First session free — no commitment. No pitch.
+                </p>
+                <div id="joinWrap">
+                    <div class="join-form">
+                        <input
+                            type="email"
+                            id="joinEmail"
+                            class="join-input"
+                            placeholder="your@email.com"
+                            autocomplete="email"
+                        />
+                        <button class="join-btn" id="joinBtn">LET'S GO</button>
+                    </div>
+                    <div class="join-error" id="joinError">
+                        → Enter a valid email address.
+                    </div>
+                </div>
+                <div class="join-success" id="joinSuccess">
+                    → You're in. Check your inbox — we'll send your free session
+                    details within 24 hours.
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <div class="foot-title">FIND US</div>
+                        <address class="foot-body">
+                            2214 E Cesar Chavez St<br />
+                            East Austin, TX 78702<br /><br />
+                            Mon–Fri: 5 AM – 10 PM<br />
+                            Sat: 6 AM – 8 PM<br />
+                            Sun: 8 AM – 4 PM<br /><br />
+                            hello@ironparish.com<br />
+                            (512) 000-0000
+                        </address>
+                    </div>
+                    <div>
+                        <div class="foot-title">NAVIGATE</div>
+                        <ul class="foot-links">
+                            <li><a href="#programs">Programs</a></li>
+                            <li><a href="#membership">Membership</a></li>
+                            <li><a href="#coaches">Coaches</a></li>
+                            <li><a href="#schedule">Schedule</a></li>
+                            <li><a href="#community">Community</a></li>
+                            <li><a href="#join">Join</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="foot-title">FOLLOW</div>
+                        <div class="foot-social">
+                            <a href="#">INSTAGRAM</a>
+                            <a href="#">YOUTUBE</a>
+                            <a href="#">TIKTOK</a>
+                            <a href="#">SPOTIFY PLAYLIST</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="foot-bottom">
+                    IRON PARISH — EST. 2019 &nbsp;/&nbsp; ALL IRON, NO EXCUSES
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Mobile nav
+            const ham = document.getElementById("hamburger");
+            const mNav = document.getElementById("mobileNav");
+            ham.addEventListener("click", () => {
+                ham.classList.toggle("open");
+                mNav.classList.toggle("open");
+            });
+            document.querySelectorAll(".mob-link").forEach((a) =>
+                a.addEventListener("click", () => {
+                    ham.classList.remove("open");
+                    mNav.classList.remove("open");
+                }),
+            );
+
+            // Stats counter
+            function countUp(el, target, ms) {
+                const t0 = performance.now();
+                const tick = (now) => {
+                    const p = Math.min((now - t0) / ms, 1);
+                    const ease = 1 - Math.pow(1 - p, 3);
+                    el.textContent = Math.floor(ease * target).toLocaleString();
+                    if (p < 1) requestAnimationFrame(tick);
+                    else el.textContent = target.toLocaleString();
+                };
+                requestAnimationFrame(tick);
+            }
+            const statsObs = new IntersectionObserver(
+                (entries) => {
+                    if (entries[0].isIntersecting) {
+                        document
+                            .querySelectorAll("[data-target]")
+                            .forEach((el) => {
+                                countUp(el, +el.dataset.target, 1800);
+                            });
+                        statsObs.disconnect();
+                    }
+                },
+                { threshold: 0.3 },
+            );
+            statsObs.observe(document.getElementById("stats"));
+
+            // Program fill bars
+            const barObs = new IntersectionObserver(
+                (entries) => {
+                    if (entries[0].isIntersecting) {
+                        document.querySelectorAll(".prog-bar").forEach((b) => {
+                            b.style.width = b.dataset.fill + "%";
+                        });
+                        barObs.disconnect();
+                    }
+                },
+                { threshold: 0.2 },
+            );
+            barObs.observe(document.querySelector(".program-grid"));
+
+            // Join form
+            const joinEmail = document.getElementById("joinEmail");
+            const joinError = document.getElementById("joinError");
+            const joinWrap = document.getElementById("joinWrap");
+            const joinSucc = document.getElementById("joinSuccess");
+            function submitJoin() {
+                const v = joinEmail.value.trim();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+                    joinEmail.classList.add("error");
+                    joinError.style.display = "block";
+                    joinEmail.focus();
+                    return;
+                }
+                joinWrap.style.display = "none";
+                joinSucc.style.display = "block";
+            }
+            document
+                .getElementById("joinBtn")
+                .addEventListener("click", submitJoin);
+            joinEmail.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    submitJoin();
+                    return;
+                }
+                joinEmail.classList.remove("error");
+                joinError.style.display = "none";
+            });
+
+            // Mobile schedule
+            const schedData = [
+                {
+                    day: "MON",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "OPEN GYM",
+                            c: "L.B",
+                            type: "t-open",
+                        },
+                        {
+                            t: "12:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 PM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "7:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                    ],
+                },
+                {
+                    day: "TUE",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "OPEN GYM",
+                            c: "L.B",
+                            type: "t-open",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "OLYMPIC LFT",
+                            c: "S.T",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "OPEN GYM",
+                            c: "L.B",
+                            type: "t-open",
+                        },
+                        {
+                            t: "6:00 PM",
+                            n: "OLYMPIC LFT",
+                            c: "S.T",
+                            type: "t-str",
+                        },
+                        {
+                            t: "7:00 PM",
+                            n: "OPEN GYM",
+                            c: "J.W",
+                            type: "t-open",
+                        },
+                    ],
+                },
+                {
+                    day: "WED",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "OPEN GYM",
+                            c: "L.B",
+                            type: "t-open",
+                        },
+                        {
+                            t: "12:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 PM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "7:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                    ],
+                },
+                {
+                    day: "THU",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "OPEN GYM",
+                            c: "J.W",
+                            type: "t-open",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "OLYMPIC LFT",
+                            c: "S.T",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "OPEN GYM",
+                            c: "J.W",
+                            type: "t-open",
+                        },
+                        {
+                            t: "6:00 PM",
+                            n: "OLYMPIC LFT",
+                            c: "S.T",
+                            type: "t-str",
+                        },
+                        {
+                            t: "7:00 PM",
+                            n: "STRONGMAN",
+                            c: "J.W",
+                            type: "t-str",
+                        },
+                    ],
+                },
+                {
+                    day: "FRI",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "OPEN GYM",
+                            c: "L.B",
+                            type: "t-open",
+                        },
+                        {
+                            t: "12:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 PM",
+                            n: "POWERLIFTING",
+                            c: "M.R",
+                            type: "t-str",
+                        },
+                        {
+                            t: "7:00 PM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                    ],
+                },
+                {
+                    day: "SAT",
+                    classes: [
+                        {
+                            t: "5:30 AM",
+                            n: "CONDITIONING",
+                            c: "D.H",
+                            type: "t-con",
+                        },
+                        {
+                            t: "6:00 AM",
+                            n: "OLYMPIC LFT",
+                            c: "S.T",
+                            type: "t-str",
+                        },
+                        {
+                            t: "9:00 AM",
+                            n: "STRONGMAN",
+                            c: "J.W",
+                            type: "t-str",
+                        },
+                    ],
+                },
+                {
+                    day: "SUN",
+                    classes: [
+                        { t: "9:00 AM", n: "OPEN GYM", c: "—", type: "t-open" },
+                        {
+                            t: "12:00 PM",
+                            n: "OPEN GYM",
+                            c: "—",
+                            type: "t-open",
+                        },
+                    ],
+                },
+            ];
+            const mob = document.getElementById("schedMobile");
+            schedData.forEach(({ day, classes }) => {
+                mob.insertAdjacentHTML(
+                    "beforeend",
+                    `<div class="sday-head">${day}</div>` +
+                        classes
+                            .map(
+                                (cl) =>
+                                    `<div class="sday-row">
+        <span class="sday-time">${cl.t}</span>
+        <span class="sday-cls ${cl.type}">${cl.n}</span>
+        <span class="sday-coach">${cl.c}</span>
+      </div>`,
+                            )
+                            .join(""),
+                );
+            });
+        </script>
+    </body>
+</html>
